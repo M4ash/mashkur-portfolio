@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Palette: Open Color (yeun.github.io/open-color), 60-30-10 rule.
+  60% blue-tinted neutral surfaces, 30% indigo primary with cyan secondary,
+  10% warm orange accents. Light mode uses shade 8-9 (AA text contrast on white);
+  dark mode uses shade 3.
+*/
+:root {
+  --color-ink: 18 25 46;       /* deep navy */
+  --color-paper: 246 249 253;
+  --color-surface: 255 255 255;
+  --color-mist: 237 242 255;   /* indigo 0 */
+  --color-ocean: 54 79 199;    /* indigo 8 - primary */
+  --color-clay: 11 114 133;    /* cyan 9 - secondary */
+  --color-rose: 134 46 156;    /* grape 9 */
+  --color-sky: 24 100 171;     /* blue 9 */
+  --color-moss: 12 128 109;    /* teal 9 */
+  --color-gold: 217 72 15;     /* orange 9 */
+  --brand-from: 54 79 199;     /* indigo 8 */
+  --brand-to: 11 114 133;      /* cyan 9 */
+
+  color: rgb(var(--color-ink));
+  background: rgb(var(--color-paper));
+}
+
+.dark {
+  --color-ink: 232 237 250;
+  --color-paper: 10 14 26;
+  --color-surface: 18 24 42;
+  --color-mist: 28 37 66;
+  --color-ocean: 145 167 255;  /* indigo 3 */
+  --color-clay: 102 217 232;   /* cyan 3 */
+  --color-rose: 229 153 247;   /* grape 3 */
+  --color-sky: 116 192 252;    /* blue 3 */
+  --color-moss: 99 230 190;    /* teal 3 */
+  --color-gold: 255 192 120;   /* orange 3 */
+  --brand-from: 54 79 199;     /* indigo 8 */
+  --brand-to: 11 114 133;      /* cyan 9 */
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(40rem 28rem at 0% 0%, rgb(var(--color-ocean) / 0.1), transparent 70%),
+    radial-gradient(36rem 26rem at 100% 8%, rgb(var(--color-rose) / 0.08), transparent 70%),
+    rgb(var(--color-paper));
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgb(var(--color-rose));
+  color: #fff;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@layer components {
+  .bg-brand {
+    background-image: linear-gradient(120deg, rgb(var(--brand-from)), rgb(var(--brand-to)));
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(120deg, rgb(var(--color-ocean)), rgb(var(--color-rose)) 65%, rgb(var(--color-gold)));
+    @apply bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-ink/10 bg-surface p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-ocean/25 hover:shadow-card-hover;
+  }
+
+  .card::before {
+    content: "";
+    @apply bg-brand absolute inset-x-0 top-0 h-0.5 opacity-0 transition duration-300;
+  }
+
+  .card:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary {
+    @apply bg-brand inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgb(var(--brand-from)/0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgb(var(--brand-from)/0.3)];
+  }
+
+  .hl {
+    @apply font-semibold text-ink;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface/70 px-5 py-2.5 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-ocean hover:text-ocean;
+  }
+}
